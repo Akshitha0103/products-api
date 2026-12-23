@@ -1,6 +1,9 @@
-import { Controller, Get, Post, Query, Param, Body, NotFoundException, Patch, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Query, Param, Body, Patch, Delete } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { Product } from './products.interface.js';
+import { CreateProductDto } from './dto/create-product.dto.js';
+import { UpdateProductDto } from './dto/update-products.dto.js';
+
 
 @Controller('products')
 export class ProductsController {
@@ -13,47 +16,25 @@ export class ProductsController {
 
     @Get(':id')
     getProductByID(@Param('id') id: string) {
-        const product = this.productsService.getProductByID(Number(id));
-
-        if (!product) {
-            throw new NotFoundException('Product not found');
-        }
-
-        return product;
+        return this.productsService.getProductByID(Number(id));
     }
 
     @Post()
-    addProduct(@Body() productData: Omit<Product, 'id'>) {
+    addProduct(@Body() productData: CreateProductDto) {
         return this.productsService.addProduct(productData);
     }
 
 
     @Patch(':id')
-    updateProduct(
-        @Param('id') id: string,
-        @Body() updateData: Partial<Product>
-    ) {
-        const product = this.productsService.updateProduct(Number(id), updateData);
-
-        if (!product) {
-            throw new NotFoundException('Product not found');
-        }
-
-        return product;
+    updateProduct(@Param('id') id: string, @Body() updateData: UpdateProductDto) {
+        return this.productsService.updateProduct(Number(id), updateData);
     }
 
     @Delete(':id')
     deleteProduct(@Param('id') id: string) {
-        const product = this.productsService.deleteProduct(Number(id));
+       return this.productsService.deleteProduct(Number(id));
 
-        if (!product) {
-            throw new NotFoundException('Product not found');
-        }
-
-        return {
-            message: 'Product deleted successfully',
-            product
-        };
+        
     }
 }
 

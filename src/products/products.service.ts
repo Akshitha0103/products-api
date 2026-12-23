@@ -1,5 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException,ConflictException } from '@nestjs/common';
 import { Product } from './products.interface.js';
+import { CreateProductDto } from './dto/create-product.dto.js';
+import { UpdateProductDto } from './dto/update-products.dto.js';
 
 @Injectable()
 export class ProductsService {
@@ -47,27 +49,39 @@ export class ProductsService {
     }
 
 
-    getProductByID(id: number): Product | undefined {
-        return this.products.find(product => product.id === id);
+    getProductByID(id: number): Product {
+        const product = this.products.find(product => product.id === id);
+
+        if (!product) {
+            throw new NotFoundException(`product ${id} is not found`);
+        }
+        return product;
 
     }
 
 
-    addProduct(productData: Omit<Product, 'id'>): Product {
-        const newProduct: Product = {
-            id: this.products.length + 1,
-            ...productData
+    addProduct(productData: CreateProductDto): Product {
+        const existing= this.products.find (
+            p => p.name.toLowerCase() === productData.name.toLowerCase(),
+        );
+        if (existing) {
+            throw new ConflictException('Product already exist');
+        }
+
+        const newProduct:Product={
+            id: this.products.length +1,
+            ...productData,
         };
         this.products.push(newProduct);
 
         return newProduct;
     }
 
-    updateProduct(id: number, updateData: Partial<Product>): Product | undefined {
+    updateProduct(id: number, updateData: UpdateProductDto): Product {
         const product = this.products.find(product => product.id === id);
 
         if (!product) {
-            return undefined;
+            throw new NotFoundException(`Product ${id} not found`);
         }
 
         Object.assign(product, updateData);
@@ -77,18 +91,14 @@ export class ProductsService {
 
 
 
-    deleteProduct(id: number): Product | undefined {
-        const index = this.products.findIndex(
-            product => product.id === id
-        );
+    deleteProduct(id: number): Product{
+        const index = this.products.findIndex(p => p.id === id);
 
         if (index === -1) {
-            return undefined;
+            throw new NotFoundException(`Product ${id} not found`);
         }
 
-        const deletedProduct = this.products.splice(index, 1);
-
-        return deletedProduct[0];
+        return this.products.splice(index,1)[0];
     }
 
 }

@@ -1,0 +1,31 @@
+import { IsString, IsNotEmpty, IsNumber, IsPositive, IsInt, Min, IsOptional } from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+
+
+export class CreateProductDto{
+    @ApiProperty({example:'Laptop'})
+    @IsString()
+    @IsNotEmpty()
+    name: string;
+
+    @ApiProperty({example:60000})
+    @IsNumber()
+    @IsPositive()
+    price:number;
+
+    @ApiProperty({example:5})
+    @IsInt()
+    @Min(0)
+    stock:number;
+
+    @ApiProperty({example:'Electronics'})
+    @IsString()
+    @IsNotEmpty()
+    category: string;
+
+    @ApiPropertyOptional({example:'Gaming Laptop'})
+    @IsOptional()
+    @IsString()
+    description?: string;
+
+}
