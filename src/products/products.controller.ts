@@ -10,13 +10,13 @@ export class ProductsController {
     constructor(private readonly productsService: ProductsService) { }
 
     @Get()
-    getAllProducts(@Query('category') category?: string) {
-        return this.productsService.getAllProducts(category);
+    getAllProducts() {
+        return this.productsService.getAllProducts();
     }
 
     @Get(':id')
     getProductByID(@Param('id') id: string) {
-        return this.productsService.getProductByID(Number(id));
+        return this.productsService.getProductByID(id);
     }
 
     @Post()
@@ -27,13 +27,12 @@ export class ProductsController {
 
     @Patch(':id')
     updateProduct(@Param('id') id: string, @Body() updateData: UpdateProductDto) {
-        return this.productsService.updateProduct(Number(id), updateData);
+        return this.productsService.updateProduct(id, updateData);
     }
 
     @Delete(':id')
     deleteProduct(@Param('id') id: string) {
-       return this.productsService.deleteProduct(Number(id));
-
+       return this.productsService.deleteProduct(id);
         
     }
 }
