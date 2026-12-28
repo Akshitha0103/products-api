@@ -16,6 +16,7 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ProductsModule } from './products/products.module.js';
+import { CategoriesModule } from './categories/categories.module.js';
 
 @Module({
   imports: [
@@ -30,6 +31,8 @@ import { ProductsModule } from './products/products.module.js';
     }),
 
     ProductsModule,
+
+    CategoriesModule,
   ],
 })
 export class AppModule {}

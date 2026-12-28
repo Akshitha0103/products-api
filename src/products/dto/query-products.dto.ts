@@ -12,7 +12,7 @@ export class QueryProductsDto {
     @ApiPropertyOptional()
     @IsOptional()
     @IsString()
-    category?: string;
+    categoryId?: string;
 
     @ApiPropertyOptional()
     @IsOptional()
