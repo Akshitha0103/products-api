@@ -4,7 +4,10 @@ import { Product } from './products.interface.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-products.dto.js';
 import { QueryProductsDto } from './dto/query-products.dto.js';
-
+import { Authguard } from '../auth/guards/auth.guard.js';
+import { Rolesguard } from '../auth/guards/roles.guard.js';
+import { UseGuards } from '@nestjs/common';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @Controller('products')
 export class ProductsController {
@@ -21,20 +24,25 @@ export class ProductsController {
     }
 
     @Post()
+    @UseGuards(Authguard, Rolesguard)
+    @Roles('ADMIN')
     addProduct(@Body() productData: CreateProductDto) {
         return this.productsService.addProduct(productData);
     }
 
 
     @Patch(':id')
+    @UseGuards(Authguard, Rolesguard)
+    @Roles('ADMIN')
     updateProduct(@Param('id') id: string, @Body() updateData: UpdateProductDto) {
         return this.productsService.updateProduct(id, updateData);
     }
 
     @Delete(':id')
+    @UseGuards(Authguard, Rolesguard)
+    @Roles('ADMIN')
     deleteProduct(@Param('id') id: string) {
-       return this.productsService.deleteProduct(id);
-        
+        return this.productsService.deleteProduct(id);
     }
 }
 

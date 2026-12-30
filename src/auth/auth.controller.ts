@@ -14,11 +14,14 @@ import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dtos/register.dto.js';
 import { LoginDto } from './dtos/login.dto.js';
 
+import { UseGuards } from '@nestjs/common';
+import { ThrottlerGuard, Throttle } from '@nestjs/throttler';
+
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-  ) {}
+  ) { }
 
   @Post('register')
   register(@Body() registerDto: RegisterDto) {
@@ -26,6 +29,10 @@ export class AuthController {
   }
 
   @Post('login')
+  @UseGuards(ThrottlerGuard)
+  @Throttle({
+    default: { limit: 5, ttl: 6000 }
+  })
   login(
     @Body() loginDto: LoginDto,
     @Req() req: Request,

@@ -3,6 +3,7 @@ import { AppModule } from './app.module.js';
 
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { AllExceptionsFilter } from './Common/filters/all-exceptions.filter.js';
 
 import session from 'express-session';
 import MongoStore from 'connect-mongo';
@@ -18,7 +19,7 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
+  app.useGlobalFilters(new AllExceptionsFilter());
   // Session configuration
   app.use(
     session({
